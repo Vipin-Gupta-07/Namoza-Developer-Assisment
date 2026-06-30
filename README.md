@@ -75,11 +75,12 @@ Includes: architecture diagram, failure point analysis, WhatsApp SLA risk table,
 
 ## Loom Walkthrough
 
-🎥 **[Loom Video Link]** *(to be added)*
 
-- GTM schema decisions (2 min)
-- Live demo — form submit firing `dataLayer.push` in browser console (3 min)
-- Integration architecture walkthrough (3 min)
+
+- GTM schema decisions 
+- Live demo — https://vipin-gupta-07.github.io/Namoza-Developer-Assisment/task-02-landing-page/index.html
+
+- Integration architecture walkthrough 
 
 ---
 
