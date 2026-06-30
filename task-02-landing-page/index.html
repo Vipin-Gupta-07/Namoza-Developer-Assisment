@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       OrthoNow — Book a Consultation Landing Page
+       Campaign: Expert orthopaedic opinion for knee/back pain
+       Target: Working professionals 28–50, Bengaluru/Hyderabad/Chennai
+       
+       CONSTRAINTS:
+       - Single self-contained HTML file (all CSS + JS inline)
+       - Zero external resources (no CDN, no images, no frameworks)
+       - Optimized for PageSpeed 90+ Mobile
+       ============================================================ -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Expert Knee &amp; Back Pain Consultation | OrthoNow — 9 Clinics</title>
+  <meta name="description" content="Suffering from knee or back pain? Book a free consultation with OrthoNow's senior orthopaedic specialists — 15+ years experience, 50,000+ patients treated across 9 clinics in Bengaluru, Hyderabad &amp; Chennai.">
+
+  <!-- Preconnect for GTM (if loaded later) -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+  <!-- ============================================================
+       INLINE CSS — Mobile-first, minimal, no unused styles
+       System font stack for zero font-loading delay
+       ============================================================ -->
+  <style>
+    /* ----- RESET & BASE ----- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1a1a2e;
+      background: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ----- UTILITY ----- */
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+    /* ----- HERO SECTION ----- */
+    .hero {
+      background: linear-gradient(135deg, #003554 0%, #0077b6 60%, #00a8cc 100%);
+      color: #fff;
+      padding: 48px 0 56px;
+      position: relative;
+    }
+
+    /* Subtle decorative accent (pure CSS, no images) */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 48px;
+      background: #fff;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .hero__badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero__headline {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero__headline em {
+      font-style: normal;
+      color: #7df9ff;
+    }
+
+    .hero__sub {
+      font-size: 16px;
+      line-height: 1.5;
+      opacity: 0.92;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    /* ----- CONSULTATION FORM ----- */
+    .form-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      position: relative;
+      z-index: 2;
+    }
+
+    .form-card__title {
+      color: #0077b6;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .form-card__subtitle {
+      color: #555;
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid #d0d5dd;
+      border-radius: 10px;
+      font-size: 16px; /* prevents iOS zoom */
+      font-family: inherit;
+      color: #1a1a2e;
+      transition: border-color 0.2s;
+      background: #f9fafb;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #0077b6;
+      box-shadow: 0 0 0 3px rgba(0,119,182,0.12);
+      background: #fff;
+    }
+
+    .form-group input.error {
+      border-color: #d32f2f;
+      box-shadow: 0 0 0 3px rgba(211,47,47,0.1);
+    }
+
+    .error-msg {
+      color: #d32f2f;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-msg.visible { display: block; }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #0077b6, #00a8cc);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 0.2px;
+      margin-top: 6px;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,119,182,0.35); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .form-card__note {
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+      margin-top: 12px;
+    }
+
+    /* ----- THANK YOU STATE ----- */
+    .thank-you { display: none; text-align: center; padding: 24px 12px; }
+    .thank-you.active { display: block; }
+
+    .thank-you__icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #0077b6, #00a8cc);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    /* CSS-only checkmark */
+    .thank-you__icon::after {
+      content: '';
+      width: 18px;
+      height: 10px;
+      border-left: 3px solid #fff;
+      border-bottom: 3px solid #fff;
+      transform: rotate(-45deg);
+      margin-top: -3px;
+    }
+
+    .thank-you h3 { color: #0077b6; font-size: 20px; margin-bottom: 8px; }
+    .thank-you p { color: #555; font-size: 14px; line-height: 1.5; }
+
+    /* ----- TRUST BAR ----- */
+    .trust-bar {
+      padding: 40px 0 36px;
+      background: #fff;
+    }
+
+    .trust-bar__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .trust-item {
+      text-align: center;
+      padding: 18px 10px;
+      border-radius: 12px;
+      background: #f0f7fb;
+      border: 1px solid #e0eef5;
+    }
+
+    .trust-item__number {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0077b6;
+      line-height: 1.2;
+    }
+
+    .trust-item__label {
+      font-size: 13px;
+      color: #555;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* ----- WHY ORTHONOW ----- */
+    .why {
+      padding: 48px 0;
+      background: linear-gradient(180deg, #f7fbfd 0%, #fff 100%);
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #003554;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    .benefit-card {
+      background: #fff;
+      border: 1px solid #e8eff3;
+      border-radius: 14px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      transition: box-shadow 0.2s;
+    }
+
+    .benefit-card:hover { box-shadow: 0 4px 20px rgba(0,53,84,0.08); }
+
+    .benefit-card__icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .benefit-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+
+    .benefit-card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* Icon backgrounds */
+    .ic-specialist { background: linear-gradient(135deg, #0077b6, #00a8cc); }
+    .ic-noninvasive { background: linear-gradient(135deg, #00a896, #02c39a); }
+    .ic-sameday { background: linear-gradient(135deg, #f4845f, #f76c5e); }
+    .ic-insurance { background: linear-gradient(135deg, #7b68ee, #6c5ce7); }
+
+    /* CSS-only benefit icons using pseudo-elements */
+    .ic-specialist::after { content: '⚕'; font-size: 20px; }
+    .ic-noninvasive::after { content: '✦'; font-size: 18px; }
+    .ic-sameday::after { content: '⏱'; font-size: 20px; }
+    .ic-insurance::after { content: '✓'; font-size: 20px; }
+
+    /* ----- LOCATIONS ----- */
+    .locations {
+      padding: 48px 0;
+      background: #003554;
+      color: #fff;
+    }
+
+    .locations .section-title { color: #fff; }
+    .locations .section-subtitle { color: rgba(255,255,255,0.7); }
+
+    .locations__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .location-group {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .location-group__city {
+      font-size: 15px;
+      font-weight: 700;
+      color: #7df9ff;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .location-group__areas {
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+    }
+
+    /* ----- FOOTER CTA ----- */
+    .footer-cta {
+      padding: 48px 0;
+      background: linear-gradient(135deg, #0077b6 0%, #00a8cc 100%);
+      color: #fff;
+      text-align: center;
+    }
+
+    .footer-cta h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .footer-cta p {
+      font-size: 15px;
+      opacity: 0.9;
+      margin-bottom: 24px;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 14px 40px;
+      background: #fff;
+      color: #0077b6;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      padding: 24px 0;
+      background: #001d2e;
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+    }
+
+    /* ----- STICKY MOBILE CTA ----- */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
+      z-index: 100;
+    }
+
+    .sticky-cta.visible { display: block; }
+
+    .sticky-cta button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #0077b6, #00a8cc);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* ----- ANIMATIONS (minimal, performance-safe) ----- */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-in {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Respect accessibility preference */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; }
+    }
+
+    /* ----- TABLET & DESKTOP BREAKPOINTS ----- */
+    @media (min-width: 640px) {
+      .hero__headline { font-size: 36px; }
+      .hero__sub { font-size: 18px; }
+      .trust-bar__grid { grid-template-columns: repeat(4, 1fr); }
+      .locations__grid { grid-template-columns: repeat(3, 1fr); }
+      .form-card { max-width: 420px; }
+      .sticky-cta { display: none !important; }
+    }
+
+    @media (min-width: 900px) {
+      .hero .container {
+        display: flex;
+        align-items: center;
+        gap: 48px;
+      }
+      .hero__content { flex: 1; }
+      .hero__form-wrap { flex: 0 0 400px; }
+      .hero__headline { font-size: 40px; }
+      .hero { padding: 64px 0 72px; }
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .benefit-card { margin-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       GTM dataLayer initialization
+       ============================================================ -->
+  <script>window.dataLayer = window.dataLayer || [];</script>
+
+  <!-- ============================================================
+       HERO SECTION — Headline + Form (above the fold on mobile)
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <!-- Left: messaging -->
+      <div class="hero__content">
+        <span class="hero__badge" aria-hidden="true">★ 4.8 Google Rating</span>
+        <h1 class="hero__headline">
+          Knee or Back Pain <em>Slowing You Down?</em>
+        </h1>
+        <p class="hero__sub">
+          Don't let pain run your schedule. Get an expert orthopaedic opinion from senior specialists with 15+ years of experience — at a clinic near you.
+        </p>
+      </div>
+
+      <!-- Right: consultation form (above the fold on mobile) -->
+      <div class="hero__form-wrap" id="form-section">
+        <div class="form-card">
+          <!-- Form state -->
+          <div id="form-state">
+            <p class="form-card__title">Book Your Free Consultation</p>
+            <p class="form-card__subtitle">Takes 30 seconds · No obligations</p>
+
+            <form id="consultation-form" novalidate>
+              <!-- Name field -->
+              <div class="form-group">
+                <label for="patient-name">Your Name</label>
+                <input
+                  type="text"
+                  id="patient-name"
+                  name="name"
+                  placeholder="e.g. Priya Sharma"
+                  autocomplete="name"
+                  required
+                >
+                <p class="error-msg" id="name-error" role="alert">Please enter your name</p>
+              </div>
+
+              <!-- Phone field -->
+              <div class="form-group">
+                <label for="patient-phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="patient-phone"
+                  name="phone"
+                  placeholder="10-digit mobile number"
+                  autocomplete="tel"
+                  inputmode="numeric"
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  required
+                >
+                <p class="error-msg" id="phone-error" role="alert">Please enter a valid 10-digit phone number</p>
+              </div>
+
+              <button type="submit" class="btn-primary" id="submit-btn">
+                Book Free Consultation →
+              </button>
+            </form>
+
+            <p class="form-card__note">🔒 Your information is secure and never shared.</p>
+          </div>
+
+          <!-- Thank-you state (initially hidden, shown via DOM swap) -->
+          <div class="thank-you" id="thank-you-state" role="status" aria-live="polite">
+            <div class="thank-you__icon" aria-hidden="true"></div>
+            <h3>Booking Confirmed!</h3>
+            <p>
+              Thank you! Our team will call you within <strong>30 minutes</strong> during
+              clinic hours (9 AM – 8 PM) to schedule your free consultation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TRUST BAR — Social proof with key stats
+       ============================================================ -->
+  <section class="trust-bar" aria-label="Trust indicators">
+    <div class="container">
+      <div class="trust-bar__grid">
+        <div class="trust-item fade-in">
+          <div class="trust-item__number">50,000+</div>
+          <div class="trust-item__label">Patients Treated</div>
+        </div>
+        <div class="trust-item fade-in">
+          <div class="trust-item__number">15+</div>
+          <div class="trust-item__label">Years Experience</div>
+        </div>
+        <div class="trust-item fade-in">
+          <div class="trust-item__number">9</div>
+          <div class="trust-item__label">Clinic Locations</div>
+        </div>
+        <div class="trust-item fade-in">
+          <div class="trust-item__number">4.8 ★</div>
+          <div class="trust-item__label">Google Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY ORTHONOW — Key benefits / differentiators
+       ============================================================ -->
+  <section class="why" aria-labelledby="why-title">
+    <div class="container">
+      <h2 class="section-title" id="why-title">Why OrthoNow?</h2>
+      <p class="section-subtitle">Bengaluru's trusted choice for bone &amp; joint care</p>
+
+      <div class="benefit-grid">
+        <!-- Benefit 1: Senior Specialists -->
+        <article class="benefit-card fade-in">
+          <div class="benefit-card__icon ic-specialist" aria-hidden="true"></div>
+          <h3>Senior Orthopaedic Specialists</h3>
+          <p>Consult with doctors who have 15+ years of experience in treating knee arthritis, slipped discs, sports injuries, and chronic back pain.</p>
+        </article>
+
+        <!-- Benefit 2: Non-Invasive First -->
+        <article class="benefit-card fade-in">
+          <div class="benefit-card__icon ic-noninvasive" aria-hidden="true"></div>
+          <h3>Non-Surgical Treatment First</h3>
+          <p>We explore physiotherapy, pain management, and regenerative therapies before recommending surgery — because your recovery matters most.</p>
+        </article>
+
+        <!-- Benefit 3: Same-Day Appointments -->
+        <article class="benefit-card fade-in">
+          <div class="benefit-card__icon ic-sameday" aria-hidden="true"></div>
+          <h3>Same-Day Appointments</h3>
+          <p>No waiting weeks. Book today, see a specialist today. Evening &amp; weekend slots available for working professionals.</p>
+        </article>
+
+        <!-- Benefit 4: Cashless Insurance -->
+        <article class="benefit-card fade-in">
+          <div class="benefit-card__icon ic-insurance" aria-hidden="true"></div>
+          <h3>Cashless Insurance Accepted</h3>
+          <p>We work with all major insurance providers. Our team handles the paperwork so you can focus on getting better.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LOCATIONS — 9 clinics across 3 cities
+       ============================================================ -->
+  <section class="locations" aria-labelledby="locations-title">
+    <div class="container">
+      <h2 class="section-title" id="locations-title">Find a Clinic Near You</h2>
+      <p class="section-subtitle">9 clinics across 3 cities — always close to where you work or live</p>
+
+      <div class="locations__grid">
+        <div class="location-group fade-in">
+          <p class="location-group__city">📍 Bengaluru</p>
+          <p class="location-group__areas">Koramangala · Whitefield · Jayanagar · HSR Layout</p>
+        </div>
+        <div class="location-group fade-in">
+          <p class="location-group__city">📍 Hyderabad</p>
+          <p class="location-group__areas">Gachibowli · Jubilee Hills · Madhapur</p>
+        </div>
+        <div class="location-group fade-in">
+          <p class="location-group__city">📍 Chennai</p>
+          <p class="location-group__areas">T. Nagar · Anna Nagar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER CTA — Repeat CTA for users who scrolled
+       ============================================================ -->
+  <section class="footer-cta">
+    <div class="container">
+      <h2>Don't Let Pain Wait. Neither Should You.</h2>
+      <p>Your first consultation is free — book in 30 seconds.</p>
+      <a href="#form-section" class="btn-secondary" role="button">Book Free Consultation ↑</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 OrthoNow Healthcare Pvt. Ltd. · All rights reserved.</p>
+      <p>9 clinics across Bengaluru, Hyderabad &amp; Chennai</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       STICKY MOBILE CTA — Appears after scrolling past the hero form
+       ============================================================ -->
+  <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+    <button type="button" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">
+      Book Free Consultation →
+    </button>
+  </div>
+
+  <!-- ============================================================
+       INLINE JS — Form validation, GTM push, DOM swap, scroll observer
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ----- DOM References -----
+      var form = document.getElementById('consultation-form');
+      var nameInput = document.getElementById('patient-name');
+      var phoneInput = document.getElementById('patient-phone');
+      var nameError = document.getElementById('name-error');
+      var phoneError = document.getElementById('phone-error');
+      var formState = document.getElementById('form-state');
+      var thankYouState = document.getElementById('thank-you-state');
+      var stickyCta = document.getElementById('sticky-cta');
+      var formSection = document.getElementById('form-section');
+
+      // ----- Form Validation -----
+      /**
+       * Validates a single field and toggles its error state.
+       * @param {HTMLInputElement} input — the input element
+       * @param {HTMLElement} errorEl — the error message element
+       * @param {Function} testFn — returns true if the value is valid
+       * @returns {boolean}
+       */
+      function validateField(input, errorEl, testFn) {
+        var value = input.value.trim();
+        var isValid = testFn(value);
+        input.classList.toggle('error', !isValid);
+        errorEl.classList.toggle('visible', !isValid);
+        return isValid;
+      }
+
+      /**
+       * Validates name: must be non-empty.
+       */
+      function isNameValid(name) {
+        return name.length > 0;
+      }
+
+      /**
+       * Validates phone: must be exactly 10 digits.
+       */
+      function isPhoneValid(phone) {
+        return /^[0-9]{10}$/.test(phone);
+      }
+
+      // Real-time: clear errors on valid input
+      nameInput.addEventListener('input', function () {
+        if (isNameValid(nameInput.value.trim())) {
+          nameInput.classList.remove('error');
+          nameError.classList.remove('visible');
+        }
+      });
+
+      // Allow only digits in phone field
+      phoneInput.addEventListener('input', function () {
+        phoneInput.value = phoneInput.value.replace(/\D/g, '');
+        if (isPhoneValid(phoneInput.value.trim())) {
+          phoneInput.classList.remove('error');
+          phoneError.classList.remove('visible');
+        }
+      });
+
+      // ----- Form Submission -----
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Validate both fields
+        var nameOk = validateField(nameInput, nameError, isNameValid);
+        var phoneOk = validateField(phoneInput, phoneError, isPhoneValid);
+
+        if (!nameOk || !phoneOk) {
+          // Focus the first invalid field for accessibility
+          if (!nameOk) nameInput.focus();
+          else phoneInput.focus();
+          return;
+        }
+
+        // (a) Fire GTM dataLayer push with required parameters
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'consultation_form_submitted',
+          form_name: 'consultation_landing_page',
+          submission_timestamp: new Date().toISOString(),
+          form_location: 'hero_section',
+          city: 'multi_city'
+        });
+
+        // (b) DOM swap — hide form, show thank-you (no page reload)
+        formState.style.display = 'none';
+        thankYouState.classList.add('active');
+
+        // Hide sticky CTA after successful submission
+        stickyCta.classList.remove('visible');
+        stickyCta.setAttribute('aria-hidden', 'true');
+      });
+
+      // ----- Sticky Mobile CTA — IntersectionObserver -----
+      // Shows the sticky bar only when the hero form scrolls out of view
+      if ('IntersectionObserver' in window && window.innerWidth < 640) {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              // Only show if form hasn't been submitted
+              if (thankYouState.classList.contains('active')) return;
+
+              if (!entry.isIntersecting) {
+                stickyCta.classList.add('visible');
+                stickyCta.setAttribute('aria-hidden', 'false');
+              } else {
+                stickyCta.classList.remove('visible');
+                stickyCta.setAttribute('aria-hidden', 'true');
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        observer.observe(formSection);
+      }
+
+      // ----- Scroll Fade-in Animation -----
+      // Uses IntersectionObserver for performant scroll-triggered animations
+      if ('IntersectionObserver' in window) {
+        var fadeEls = document.querySelectorAll('.fade-in');
+        var fadeObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                fadeObserver.unobserve(entry.target); // Animate once only
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+        );
+        fadeEls.forEach(function (el) { fadeObserver.observe(el); });
+      }
+    })();
+  </script>
+
+</body>
+</html>
