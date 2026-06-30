@@ -96,5 +96,16 @@ Includes: architecture diagram, failure point analysis, WhatsApp SLA risk table,
 
 ---
 
-*Submitted by: [Your Name]*
-*Assignment for: Namoza Private Limited · namoza.com · namoza.ai*
+*Submitted by: Vipin Gupta
+*Assignment for: Namoza Private Limited · namoza.com · namoza.ai
+
+
+
+
+
+
+
+
+
+
+
